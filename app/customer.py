@@ -8,7 +8,10 @@ class Customer:
     product_cart: dict
     location: list[int]
     money: int
-    car: Car
+    car: dict
+
+    def __post_init__(self) -> None:
+        self.car = Car(self.car)
 
     def print_info(self, shops: list, fuel_price: float) -> None:
         print(f"{self.name} has {self.money} dollars")

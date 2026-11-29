@@ -1,5 +1,5 @@
 from __future__ import annotations
-from math import sqrt
+from math import dist
 from typing import TYPE_CHECKING
 
 
@@ -19,9 +19,6 @@ class Car:
             shop: Shop,
             fuel: float
     ) -> float:
-        first_coordinate = shop.location[0] - customer.location[0]
-        second_coordinate = shop.location[1] - customer.location[1]
-        distance_coords = [first_coordinate, second_coordinate]
-        distance = sqrt(distance_coords[0] ** 2 + distance_coords[1] ** 2)
+        distance = dist(shop.location, customer.location)
         distance_price = (distance * 2) * fuel * self.fuel_consumption / 100
         return round(distance_price, 2)
