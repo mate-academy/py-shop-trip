@@ -4,10 +4,9 @@ from app.shop import Shop
 from app.car import Car
 from pathlib import Path
 
-config_path = Path(__file__).resolve().parent / "config.json"
-
 
 def shop_trip() -> None:
+    config_path = Path(__file__).resolve().parent / "config.json"
     with open(config_path, "r") as file:
         config = json.load(file)
     fuel_price = config["FUEL_PRICE"]

@@ -1,5 +1,6 @@
+from __future__ import annotations
+import datetime
 from dataclasses import dataclass
-from datetime import datetime
 from typing import TYPE_CHECKING
 
 
@@ -20,7 +21,7 @@ class Shop:
         return round(price, 2)
 
     def print_check(self, customer: Customer) -> None:
-        date = datetime(2021, 1, 4, 12, 33, 41).strftime("%d/%m/%Y %H:%M:%S")
+        date = datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
         print(
             f"\nDate: {date}\n"
             f"Thanks, {customer.name}, for your purchase!\n"
