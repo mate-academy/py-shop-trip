@@ -1,4 +1,4 @@
-from datetime import datetime
+import datetime
 
 
 class Shop:
@@ -27,8 +27,8 @@ class Shop:
         product_cart: dict
     ) -> None:
         print(
-            f"Date: "
-            f"{datetime.now().strftime('%d/%m/%Y %H:%M:%S')}"
+            "Date: "
+            f"{datetime.datetime.now().strftime('%d/%m/%Y %H:%M:%S')}"
         )
         print(f"Thanks, {customer_name}, for your purchase!")
         print("You have bought:")
@@ -36,13 +36,18 @@ class Shop:
         total = 0.0
 
         for product, amount in product_cart.items():
-            cost = self.products[product] * amount
+            cost = round(
+                self.products[product] * amount,
+                2
+            )
             total += cost
 
             print(
                 f"{amount} {product}s for "
                 f"{cost:g} dollars"
             )
+
+        total = round(total, 2)
 
         print(f"Total cost is {total:g} dollars")
         print("See you again!")
