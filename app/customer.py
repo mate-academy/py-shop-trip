@@ -21,7 +21,8 @@ class Customer:
             total_price = (shop.calculate_basket(self.product_cart)
                            + car.calculate_fuel_cost(distance, fuel_price) * 2)
             total_price = round(total_price, 2)
-            print(f"{self.name}'s trip to the {shop.name} costs {total_price:.2f}")
+            print(f"{self.name}'s trip to the {shop.name} costs"
+                  f" {total_price:.2f}")
             if cheapest_shop is None:
                 cheapest_shop = (total_price, shop)
             elif cheapest_shop[0] > total_price:

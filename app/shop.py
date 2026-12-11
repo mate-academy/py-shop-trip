@@ -26,7 +26,7 @@ class Shop:
         print(f"Thanks, {customer_name}, for your purchase!")
         print("You have bought:")
         for key, value in basket.items():
-            price_for_product = self.products[key] * value
-            print(f"{value} {key}s for {round(price_for_product, 2):g} dollars")
+            product_price = self.products[key] * value
+            print(f"{value} {key}s for {round(product_price, 2):g} dollars")
         print(f"Total cost is {round(total_price, 2):g} dollars")
         print("See you again!")
