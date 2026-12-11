@@ -18,7 +18,6 @@ def shop_trip() -> None:
             (best_shop_price, best_shop) = result
             print()
             old_location = customer.location
-            customer.location = best_shop.location
             price_for_products = best_shop.calculate_basket(
                 customer.product_cart)
             best_shop.print_receipt(

@@ -28,5 +28,5 @@ class Shop:
         for key, value in basket.items():
             price_for_product = self.products[key] * value
             print(f"{value} {key}s for {round(price_for_product, 2):g} dollars")
-        print(f"Total cost is {total_price:g} dollars")
+        print(f"Total cost is {round(total_price, 2):g} dollars")
         print("See you again!")
