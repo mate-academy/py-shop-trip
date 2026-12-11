@@ -3,7 +3,7 @@ class Car:
         self.brand = car_data["brand"]
         self.fuel_consumption = car_data["fuel_consumption"]
 
-    def calculate_fuel_cost(self, distance: int, fuel_price: int) -> float:
-        total_fuel_cost = (((distance * self.fuel_consumption)
-                            / 100 * fuel_price) * 2)
+    def calculate_fuel_cost(self, distance: int | float, fuel_price: int | float) -> float | int:
+        total_fuel_cost = ((distance * self.fuel_consumption)
+                            / 100 * fuel_price)
         return total_fuel_cost

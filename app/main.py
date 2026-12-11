@@ -8,7 +8,7 @@ def shop_trip() -> None:
         data = json.load(file)
     customers_data = data["customers"]
     shops_data = data["shops"]
-    for customer in customers_data:
+    for index, customer in enumerate(customers_data):
         customer = Customer(customer)
         print(f"{customer.name} has {customer.money:g} dollars")
         result = customer.pick_shops(shops_data, data["FUEL_PRICE"])
@@ -33,5 +33,5 @@ def shop_trip() -> None:
             print(
                 f"{customer.name} now has {round(customer.money, 2):g} dollars"
             )
-            if customer != customers_data[-1]:
+            if index < len(customers_data) - 1:
                 print()
