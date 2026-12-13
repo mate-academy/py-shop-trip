@@ -11,9 +11,9 @@ class Shop:
     def _format_price(price: float) -> int | float:
         """example: 1.0 -> 1"""
         price = round(price, 2)
-        if price.is_integer():
-            return int(price)
-        return price
+
+        return int(price) if (isinstance(price, float)
+                              and price.is_integer()) else price
 
     def products_cost(self, cart: dict[str, int]) -> float:
         return sum(
