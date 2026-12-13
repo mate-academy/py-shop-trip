@@ -21,12 +21,12 @@ class Shop:
             for product, quantity in cart.items()
         )
 
-    def receipt(self, cart: dict[str, int]) -> str:
+    def receipt(self, cart: dict[str, int], customer_name: str) -> str:
         result = []
         result.append(
-            f"Date: {datetime.datetime.now():%m/%d/%Y %H:%M:%S}"
+            f"Date: {datetime.datetime.now():%d/%m/%Y %H:%M:%S}"
         )
-        result.append(f"Thanks, {self.name}, for your purchase!")
+        result.append(f"Thanks, {customer_name}, for your purchase!")
         result.append("You have bought:")
         for product, quantity in cart.items():
             price = self._format_price(quantity * self.products[product])

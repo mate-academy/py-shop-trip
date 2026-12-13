@@ -15,7 +15,7 @@ class Customer:
         self.home_location = customer_data["location"].copy()
 
     def shopping(self, shop: Shop) -> str:
-        result = shop.receipt(self.product_cart)
+        result = shop.receipt(self.product_cart, self.name)
         self.money -= shop.products_cost(self.product_cart)
 
         return result
