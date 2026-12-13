@@ -1,11 +1,13 @@
 import json
+from pathlib import Path
 
 from app.customer import Customer
 from app.shop import Shop
 
 
 def shop_trip() -> None:
-    with open("app\\config.json", "rb") as file:
+    config_path = Path("app") / "config.json"
+    with open(config_path, "rb") as file:
         data = json.load(file)
 
     fuel_price = data["FUEL_PRICE"]

@@ -1,3 +1,6 @@
+import datetime
+
+
 class Shop:
     def __init__(self, shop_data: dict) -> None:
         self.name = shop_data["name"]
@@ -7,8 +10,10 @@ class Shop:
     @staticmethod
     def _format_price(price: float) -> int | float:
         """example: 1.0 -> 1"""
-        return int(price) if (isinstance(price, float)
-                              and price.is_integer()) else price
+        price = round(price, 2)
+        if price.is_integer():
+            return int(price)
+        return price
 
     def products_cost(self, cart: dict[str, int]) -> float:
         return sum(
@@ -18,6 +23,11 @@ class Shop:
 
     def receipt(self, cart: dict[str, int]) -> str:
         result = []
+        result.append(
+            f"Date: {datetime.datetime.now():%m/%d/%Y %H:%M:%S}"
+        )
+        result.append(f"Thanks, {self.name}, for your purchase!")
+        result.append("You have bought:")
         for product, quantity in cart.items():
             price = self._format_price(quantity * self.products[product])
             result.append(
@@ -25,5 +35,6 @@ class Shop:
             )
         total_price = self._format_price(self.products_cost(cart))
         result.append(f"Total cost is {total_price} dollars")
+        result.append("See you again!")
 
         return "\n".join(result)
