@@ -20,7 +20,7 @@ def shop_trip() -> None:
         selected_shop, total_cost = shop_selector(customer, shops, fuel_price)
 
         if customer.enough_money(total_cost):
-            customer.go_to_shop(selected_shop)
+            customer.go_to_shop(selected_shop.location)
             print(f"{customer.name} rides to {selected_shop.name}")
             print()
             selected_shop.get_receipt(customer)

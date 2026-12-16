@@ -23,8 +23,7 @@ class Shop:
 
         for product, quantity in customer.product_cart.items():
             print(f"{quantity} {product}s for "
-                  f"{self.products[product] * quantity:g} "
-                  f"dollars")
+                  f"{round(self.products[product] * quantity, 2):g} dollars")
 
         print(f"Total cost is "
               f"{self.calculate_product_cost(customer.product_cart)} dollars")
