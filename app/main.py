@@ -28,9 +28,9 @@ def shop_trip() -> None:
             customer.return_home()
             print(f"{customer.name} rides home")
 
-            money_left = round(customer.money_left(total_cost), 2)
+            left_money = round(customer.money_left(total_cost), 2)
 
-            print(f"{customer.name} now has {money_left} dollars")
+            print(f"{customer.name} now has {left_money} dollars")
             print()
 
         else:
