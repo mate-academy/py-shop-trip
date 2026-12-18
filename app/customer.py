@@ -3,6 +3,7 @@ import math
 from app.car import Car
 from app.shop import Shop
 
+
 class Customer:
     def __init__(
             self,

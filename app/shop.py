@@ -1,4 +1,4 @@
-from datetime import datetime
+import datetime
 
 
 class Shop:
@@ -24,7 +24,7 @@ class Shop:
         return total
 
     def print_receipt(self, name: str, product_cart: dict[str, int]) -> None:
-        date = datetime.today().strftime("%d/%m/%Y %H:%M:%S")
+        date = datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
         total = self.calculate_products_cost(product_cart)
 
         print(
@@ -36,7 +36,7 @@ class Shop:
         for product, quantity in product_cart.items():
             print(
                 f"{quantity} {product}s for "
-                f"{round(quantity * self.products[product], 2)} dollars"
+                f"{round(quantity * self.products[product], 2):g} dollars"
             )
 
         print(
