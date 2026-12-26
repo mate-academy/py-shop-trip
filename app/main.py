@@ -30,7 +30,9 @@ def shop_trip() -> None:
         )
         for shop in config["shops"]
     ]
-    for customer in customers:
+    for index, customer in enumerate(customers):
+        if index:
+            print()
         print(f"{customer.name} has {customer.money} dollars")
         home_location = customer.location
         best_shop = None
@@ -61,8 +63,10 @@ def shop_trip() -> None:
             )
             continue
         print(f"{customer.name} rides to {best_shop.name}")
+        print()
         customer.location = best_shop.location
         best_shop.print_receipt(customer)
+        print()
         customer.location = home_location
         customer.money -= best_total
         print(f"{customer.name} rides home")
