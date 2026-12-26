@@ -1,3 +1,4 @@
+import datetime
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -13,6 +14,10 @@ class Shop:
         self.products = products
 
     def print_receipt(self, customer: "Customer") -> None:
+        print(
+            "Date: "
+            + datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        )
         print(f"Thanks, {customer.name}, for your purchase!")
         print("You have bought:")
         total = 0
