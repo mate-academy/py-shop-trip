@@ -60,13 +60,12 @@ def shop_trip() -> None:
                 "to make a purchase in any shop"
             )
             continue
-        customer.ride(best_shop.location)
+        print(f"{customer.name} rides to {best_shop.name}")
+        customer.location = best_shop.location
         best_shop.print_receipt(customer)
-        customer.ride(home_location)
+        customer.location = home_location
         customer.money -= best_total
-        print(
-            f"{customer.name} rides home"
-        )
+        print(f"{customer.name} rides home")
         print(
             f"{customer.name} now has "
             f"{round(customer.money, 2)} dollars"
