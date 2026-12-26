@@ -17,8 +17,8 @@ class Shop:
         print("You have bought:")
         total = 0
         for product, quantity in customer.product_cart.items():
-            price = self.products[product] * quantity
-            total += price
+            price = round(self.products[product] * quantity, 2)
+            total = round(total + price, 2)
             print(f"{quantity} {product}s for {price} dollars")
         print(f"Total cost is {total} dollars")
         print("See you again!")
