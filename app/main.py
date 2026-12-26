@@ -21,7 +21,9 @@ def shop_trip() -> None:
     ]
     shops = [Shop(**data) for data in config["shops"]]
     fuel_price = config["FUEL_PRICE"]
-    for customer in customers:
+    for index, customer in enumerate(customers):
+        if index:
+            print()
         print(f"{customer.name} has {customer.money} dollars")
         home_location = list(customer.location)
         best_shop = None
