@@ -22,7 +22,9 @@ def shop_trip() -> None:
     ]
     shops = [Shop(**data) for data in config["shops"]]
     fuel_price = config["FUEL_PRICE"]
-    for customer in customers:
+    for index, customer in enumerate(customers):
+        if index:
+            print()
         print(f"{customer.name} has {customer.money} dollars")
         home_location = list(customer.location)
         best_shop = None
@@ -41,7 +43,7 @@ def shop_trip() -> None:
             total = round(products_cost + fuel_cost, 2)
             print(
                 f"{customer.name}'s trip to the {shop.name} "
-                f"costs {total} dollars"
+                f"costs {total}"
             )
             if best_total is None or total < best_total:
                 best_shop = shop
@@ -53,7 +55,6 @@ def shop_trip() -> None:
                 f"{customer.name} doesn't have enough money "
                 "to make a purchase in any shop"
             )
-            print()
             continue
         print(f"{customer.name} rides to {best_shop.name}")
         customer.location = list(best_shop.location)
@@ -66,4 +67,3 @@ def shop_trip() -> None:
         customer.location = home_location
         customer.money = round(customer.money - best_total, 2)
         print(f"{customer.name} now has {customer.money} dollars")
-        print()
