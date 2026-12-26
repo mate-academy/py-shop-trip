@@ -37,8 +37,8 @@ def shop_trip() -> None:
         best_total = None
         for shop in shops:
             products_cost = sum(
-                shop.products[product]
-                for product in customer.product_cart
+                shop.products[product] * quantity
+                for product, quantity in customer.product_cart.items()
             )
             distance = math.dist(customer.location, shop.location)
             fuel_cost = round(
