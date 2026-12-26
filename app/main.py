@@ -1,3 +1,4 @@
+import datetime
 import json
 import math
 
@@ -56,6 +57,10 @@ def shop_trip() -> None:
             continue
         print(f"{customer.name} rides to {best_shop.name}")
         customer.location = list(best_shop.location)
+        print(
+            "Date: "
+            + datetime.datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+        )
         best_shop.print_receipt(customer)
         print(f"{customer.name} rides home")
         customer.location = home_location
